@@ -5,6 +5,8 @@ const VARIANT_CLASSES = {
     'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 focus:ring-slate-400/30',
   ghost:
     'text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50/60 focus:ring-indigo-500/20',
+  danger:
+    'bg-rose-600 text-white shadow-xs hover:bg-rose-700 focus:ring-rose-500/40',
 }
 
 const SIZE_CLASSES = {

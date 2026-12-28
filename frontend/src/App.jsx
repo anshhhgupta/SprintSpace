@@ -29,6 +29,25 @@ function App() {
     )
   }
 
+  const handleCreateTask = (newTask) => {
+    const task = {
+      ...newTask,
+      id: `task-${Date.now()}`,
+      completed: false,
+    }
+    setTasks((prev) => [task, ...prev])
+  }
+
+  const handleUpdateTask = (updatedTask) => {
+    setTasks((prev) =>
+      prev.map((task) => (task.id === updatedTask.id ? updatedTask : task)),
+    )
+  }
+
+  const handleDeleteTask = (taskId) => {
+    setTasks((prev) => prev.filter((task) => task.id !== taskId))
+  }
+
   const handleCreateProject = ({ name, category, dueDate }) => {
     const newProject = {
       id: `proj-${Date.now()}`,
@@ -72,8 +91,12 @@ function App() {
         return (
           <Tasks
             tasks={tasks}
+            projects={projects}
             searchQuery={searchQuery}
             onToggleTask={handleToggleTask}
+            onCreateTask={handleCreateTask}
+            onUpdateTask={handleUpdateTask}
+            onDeleteTask={handleDeleteTask}
           />
         )
       default:

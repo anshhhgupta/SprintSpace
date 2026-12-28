@@ -51,11 +51,10 @@ function Projects({ projects, searchQuery, onOpenNewProject }) {
             key={status}
             type="button"
             onClick={() => setStatusFilter(status)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-              statusFilter === status
-                ? 'bg-slate-900 text-white'
-                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-            }`}
+            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${statusFilter === status
+              ? 'bg-slate-900 text-white'
+              : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              }`}
           >
             {status}
           </button>
